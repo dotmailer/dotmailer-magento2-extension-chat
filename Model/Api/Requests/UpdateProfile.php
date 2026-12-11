@@ -54,7 +54,7 @@ class UpdateProfile implements LiveChatRequestInterface
     {
         try {
             $response = $this->client->request(
-                sprintf('apispaces/%s/profiles/%s', $this->config->getApiSpaceId(), $profileId),
+                sprintf('apispaces/%s/profiles/%s', $this->config->getApiSpaceId(), rawurlencode($profileId)),
                 Request::METHOD_PATCH,
                 $data
             );
