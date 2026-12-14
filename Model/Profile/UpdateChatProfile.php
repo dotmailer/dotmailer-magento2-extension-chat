@@ -23,17 +23,25 @@ class UpdateChatProfile
     private $updateProfile;
 
     /**
+     * @var ProfileIdValidator
+     */
+    private $profileIdValidator;
+
+    /**
      * UpdateChatProfile constructor.
      *
      * @param Data $data
      * @param UpdateProfile $updateProfile
      * @param Helper $helper
+     * @param ProfileIdValidator $profileIdValidator
      */
     public function __construct(
         Data $data,
         UpdateProfile $updateProfile,
-        Helper $helper
+        Helper $helper,
+        ProfileIdValidator $profileIdValidator
     ) {
+        $this->profileIdValidator = $profileIdValidator;
         $this->data = $data;
         $this->helper = $helper;
         $this->updateProfile = $updateProfile;
@@ -48,6 +56,10 @@ class UpdateChatProfile
      */
     public function update(string $profileId, ?string $emailAddress = null)
     {
+        if (!$this->profileIdValidator->isValid($profileId)) {
+            return;
+        }
+
         $data = [];
         try {
             $data = $this->data->getDataForChatUser();

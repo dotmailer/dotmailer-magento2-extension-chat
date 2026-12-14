@@ -1,3 +1,8 @@
+# 2.0.2
+
+### Improvements
+- We hardened the chat profile update endpoint by adding profile id validation.
+
 # 2.0.1
 
 ### Improvements
